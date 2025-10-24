@@ -22,3 +22,5 @@ Input Formats
 Player Hand: [10, 11] or K A or 10 11
 Dealer Upcard: 6 or 6 or A for Ace
 Face Cards: J, Q, K = 10, A = 11
+
+For running the analysis models download the data set from here: https://www.kaggle.com/datasets/dennisho/blackjack-hands
