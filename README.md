@@ -1,26 +1,42 @@
-Blackjack Machine Learning Analysis
+# Blackjack Analysis
 
-This project analyzes blackjack simulation data using machine learning to predict optimal player actions based on hand composition and dealer upcard.
+Machine learning system that analyzes blackjack simulation data to predict optimal player actions (Hit/Stand/Double/Split) based on hand composition and dealer upcard.
 
-ML Models: Logistic Regression, Random Forest, XGBoost, Neural Networks
-Ensemble Methods: Voting classifier combining top performers
-Win Probability Prediction: Regression models to predict expected outcomes
-Strategy Visualization: Heatmaps showing optimal actions for different hand combinations
-Feature Engineering: Hand totals, soft/hard hands, pairs, split/double capabilities
+## What It Does
 
-The analysis uses blackjack_simulator.csv containing:
-- Player hands and dealer upcards
-- Actions taken (Hit/Stand/Double/Split)
-- Win/loss outcomes
-- Card counting metrics (excluded from ML features)
+- Trains ML models on 500k blackjack simulation samples
+- Predicts optimal actions using Logistic Regression, Random Forest, XGBoost, Neural Networks
+- Uses ensemble methods (Voting Classifier) combining top performers
+- Generates win probability predictions with regression models
+- Provides interactive command-line interface for recommendations
 
-- Predict optimal action (Hit/Stand/Double/Split)
-- Trained on 500k samples from simulation data  
-- Performance metrics: MSE, MAE, R²
+Controls:
+- Run recommender: `python blackjack_recommender.py`
+- Input player hand: `[10, 11]` or `K A` or `10 11`
+- Input dealer upcard: `6` or `A` for Ace
+- Face cards: J, Q, K = 10, A = 11
 
-Input Formats
-Player Hand: [10, 11] or K A or 10 11
-Dealer Upcard: 6 or 6 or A for Ace
-Face Cards: J, Q, K = 10, A = 11
+## How It Works
 
-For running the analysis models download the data set from here: https://www.kaggle.com/datasets/dennisho/blackjack-hands
+1. **Data Loading**: Loads blackjack simulation CSV with hands, actions, outcomes
+2. **Feature Engineering**: Creates features (player_total, is_soft, is_pair, can_split, can_double, dealer_upcard)
+3. **Model Training**: Trains multiple classification models on optimal actions
+4. **Ensemble**: Combines top models with Voting Classifier
+5. **Prediction**: Takes player hand and dealer upcard, outputs recommended action
+6. **Visualization**: Generates heatmaps showing optimal strategies
+
+## Dependencies
+
+- `pandas` - Data manipulation
+- `numpy` - Numerical operations
+- `scikit-learn` - Machine learning models
+- `xgboost` - Gradient boosting
+- `matplotlib` - Visualization
+
+## Technical Details
+
+- Dataset: 500k samples from blackjack simulation
+- Model Types: Logistic Regression, Random Forest, XGBoost, Neural Networks, Ensemble
+- Evaluation Metrics: MSE, MAE, R² for regression; accuracy for classification
+- Output: Trained model (.pkl) and recommendation system
+- Dataset Source: Kaggle blackjack hands dataset
